@@ -3,6 +3,7 @@ import { company } from "../data/Company";
 import { services } from "../data/Services";
 import { clients } from "../data/clients";
 import ServiceCard from "../components/ServicesCard";
+import Hero from "../components/Hero"
 
 export default function Home() {
   const featuredServices = services.slice(0, 3);
@@ -10,17 +11,7 @@ export default function Home() {
   return (
     <div>
       {/* Hero */}
-      <section>
-        <h1>{company.name}</h1>
-        <p>
-          {company.tagline}. Project management, supervision and design
-          coordination across East Africa.
-        </p>
-        <p>
-          <Link to="/projects">See our work</Link> ·{" "}
-          <Link to="/contact">Contact us</Link>
-        </p>
-      </section>
+      <Hero />
 
       {/* Services */}
       <section>
