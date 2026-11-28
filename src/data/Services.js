@@ -1,5 +1,4 @@
-
-const services = [
+export const services = [
   {
     id: 1,
     title: "Building Construction & Management",
