@@ -4,19 +4,13 @@ import About from './pages/About.jsx';
 import Contact from './pages/Contact.jsx';
 import Projects from './pages/Projects.jsx';
 import Services from './pages/Services.jsx';
+import Header from "./components/Header";
 
 export default function App() {
   return (
     <>
       {/* The Navigation */}
-      <nav>
-        <Link to="/">Home</Link>
-        <Link to="/about">About</Link>
-        <Link to="/services">Services</Link>
-        <Link to="/projects">Projects</Link>
-        <Link to="/contact">Contact</Link>
-      </nav>
-
+      <Header />
       {/* The Route Matcher */}
       <Routes>
         <Route path="/" element={<Home />} />
