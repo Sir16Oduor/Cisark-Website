@@ -5,15 +5,14 @@ import Contact from './pages/Contact.jsx';
 import Projects from './pages/Projects.jsx';
 import Services from './pages/Services.jsx';
 import Header from "./components/Header";
-import Footer from "./components/Footer"; // <-- Added Footer import
+import Footer from "./components/Footer";
+import FloatingContact from "./components/FloatingContact"; // <-- Import it
 
 export default function App() {
   return (
     <>
-      {/* The Navigation */}
       <Header />
       
-      {/* The Route Matcher */}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
@@ -22,8 +21,10 @@ export default function App() {
         <Route path="/contact" element={<Contact />} />
       </Routes>
 
-      {/* The Footer */}
-      <Footer /> {/* <-- Added Footer here */}
+      <Footer />
+      
+      {/* Floating Contact Widget */}
+      <FloatingContact /> {/* <-- Add it here */}
     </>
   );
 }
