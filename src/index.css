@@ -1,0 +1,442 @@
+/* =========================================
+   1. VARIABLES & GLOBAL RESET
+   ========================================= */
+:root {
+  --clear-sky: #46D4FB;
+  --deep-navy: #102B3A;
+  --white: #FFFFFF;
+  --light-grey: #F4F7F9;
+  --text-dark: #333333;
+  --max: 1200px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--white);
+  color: var(--text-dark);
+}
+
+img { 
+  max-width: 100%; 
+}
+
+/* =========================================
+   2. HEADER / NAVIGATION
+   ========================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 6%;
+  background: var(--deep-navy); /* Deep Navy Background */
+  border-bottom: 3px solid var(--clear-sky);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.site-header .logo img { 
+  display: block; 
+  height: 56px; 
+  width: auto; 
+}
+
+.site-header nav { 
+  display: flex; 
+  align-items: center; 
+  gap: 1.75rem; 
+}
+
+.site-header nav a {
+  color: var(--white); /* White text */
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.4rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.site-header nav a:hover { 
+  color: var(--clear-sky); 
+  border-bottom-color: var(--clear-sky);
+}
+
+.site-header nav a.active { 
+  border-bottom-color: var(--clear-sky); 
+}
+
+.site-header nav a.nav-cta {
+  background: var(--clear-sky); 
+  color: var(--deep-navy);
+  padding: 0.55rem 1.2rem;
+  border-radius: 4px;
+  border-bottom: none;
+}
+
+.site-header nav a.nav-cta:hover { 
+  background: var(--white); 
+  color: var(--deep-navy); 
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: var(--white);
+  cursor: pointer;
+}
+
+@media (max-width: 800px) {
+  .menu-toggle { display: block; }
+  .site-header nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 6%;
+    background: var(--deep-navy);
+    border-bottom: 3px solid var(--clear-sky);
+  }
+  .site-header nav.open { display: flex; }
+}
+
+/* =========================================
+   3. HERO SECTION (Slider)
+   ========================================= */
+.hero {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  color: var(--white);
+  background: var(--deep-navy);
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.hero-bg.active { 
+  opacity: 1; 
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3); 
+}
+
+.hero-content {
+  position: relative;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 3rem 6%;
+  width: 100%;
+  z-index: 10;
+}
+
+/* Translucent Deep Navy Text Panel */
+.hero-text { 
+  max-width: 650px; 
+  background: rgba(16, 43, 58, 0.85); 
+  padding: 3rem;
+  border-left: 5px solid var(--clear-sky);
+  border-radius: 4px;
+  animation: heroFade 0.8s ease; 
+}
+
+.hero-text h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.15;
+  margin: 0.5rem 0 1rem;
+  color: var(--white); 
+}
+
+.hero-text h1 span {
+  color: var(--clear-sky);
+}
+
+.hero-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--clear-sky);
+  margin: 0;
+}
+
+.hero-text p {
+  color: #e0e0e0;
+  line-height: 1.6;
+  font-size: 1.1rem;
+}
+
+.hero .btn {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.85rem 1.75rem;
+  background: var(--clear-sky);
+  color: var(--deep-navy);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.hero .btn:hover { 
+  background: var(--white); 
+  transform: translateY(-2px); 
+}
+
+/* Arrows */
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--white);
+  border: none;
+  font-size: 2rem;
+  padding: 1rem;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.3s;
+}
+.hero-arrow:hover { background: var(--clear-sky); color: var(--deep-navy); }
+.hero-arrow.left { left: 1rem; }
+.hero-arrow.right { right: 1rem; }
+
+/* Indicators */
+.hero-dots { 
+  display: flex; 
+  gap: 0.75rem; 
+  margin-top: 2rem; 
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--white);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.dot.active { 
+  background: var(--clear-sky); 
+  border-color: var(--clear-sky); 
+}
+
+@keyframes heroFade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* =========================================
+   4. HOMEPAGE SECTIONS (Grid & Partners)
+   ========================================= */
+.home-section {
+  padding: 5rem 0;
+}
+
+.container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 6%;
+}
+
+.bg-light {
+  background-color: var(--light-grey); 
+}
+
+.section-header {
+  text-align: left;
+  margin-bottom: 3rem;
+}
+
+.section-header.centered {
+  text-align: center;
+}
+
+.section-header h2 {
+  font-size: 2.2rem;
+  color: var(--deep-navy);
+  margin-bottom: 0.5rem;
+}
+
+.section-header h2::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background-color: var(--clear-sky);
+  margin-top: 10px;
+}
+
+.section-header.centered h2::after {
+  margin: 10px auto 0 auto; 
+}
+
+/* --- SERVICES GRID --- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.services-grid > * {
+  background: var(--white);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(16, 43, 58, 0.05);
+  border-top: 4px solid var(--clear-sky);
+}
+
+.view-all {
+  margin-top: 3rem;
+  text-align: right;
+}
+
+.view-all a {
+  color: var(--deep-navy);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.view-all a:hover {
+  color: var(--clear-sky);
+}
+
+/* --- TRUSTED PARTNERS STRIP --- */
+.logo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+
+.partner-logo {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--deep-navy);
+  font-weight: 700;
+  font-size: 1.1rem;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+
+.partner-logo:hover {
+  opacity: 1;
+}
+
+.partner-logo img {
+  max-height: 100%;
+  max-width: 150px;
+  object-fit: contain;
+}
+
+/* =========================================
+   5. HOMEPAGE SECTION REFINEMENTS
+   ========================================= */
+
+/* Section descriptions */
+.section-header p {
+  max-width: 700px;
+  margin: 1rem auto 0;
+  color: var(--deep-navy);
+  opacity: 0.75;
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+/* Service cards */
+.services-grid > * {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.services-grid > *:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(16, 43, 58, 0.12);
+}
+
+/* Client names */
+.logo-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.partner-logo {
+  min-height: 85px;
+  height: auto;
+  padding: 1.25rem;
+  background: var(--light-grey);
+  border-radius: 6px;
+  text-align: center;
+  opacity: 1;
+  font-size: 0.95rem;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.partner-logo:hover {
+  background: var(--deep-navy);
+  color: var(--white);
+}
+
+/* View all services */
+.view-all a {
+  display: inline-block;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--clear-sky);
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .home-section {
+    padding: 3.5rem 0;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .logo-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-strip {
+    grid-template-columns: 1fr;
+  }
+}
