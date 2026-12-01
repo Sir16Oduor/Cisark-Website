@@ -1,29 +1,172 @@
+/* =========================================
+   ABOUT PAGE STYLES
+   ========================================= */
+
+.about-page {
+  background-color: var(--white);
+}
+
+/* The main container to keep things centered */
+.about-container {
+  width: clamp(90%, 95%, 1200px);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-eyebrow {
+  color: var(--clear-sky);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+/* =========================================
+   1. INTRO SECTION (The Split Layout)
+   ========================================= */
+.about-intro {
+  padding: 6rem 0;
+  background: var(--white);
+}
+
+.about-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+}
+
+.about-intro-content h1 {
+  color: var(--deep-navy);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+/* The Clear Sky underline on "Excellence" */
+.about-intro-content h1 span {
+  color: var(--deep-navy);
+  border-bottom: 5px solid var(--clear-sky);
+}
+
+.about-intro-content p {
+  color: #555;
+  line-height: 1.8;
+  font-size: 1.1rem;
+  margin-bottom: 1.2rem;
+}
+
+.about-intro-image {
+  height: 450px;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(16, 43, 58, 0.15);
+}
+
+.about-intro-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Button */
+.about-btn {
+  margin-top: 1rem;
+  display: inline-block;
+  background: var(--clear-sky);
+  color: var(--deep-navy);
+  padding: 12px 24px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.about-btn:hover {
+  background: var(--deep-navy);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   2. VISION SECTION (Dark Banner)
+   ========================================= */
+.about-vision {
+  background: var(--deep-navy);
+  color: var(--white);
+  padding: 6rem 0;
+  text-align: center;
+}
+
+.about-vision-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.about-vision h2 {
+  color: var(--white);
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  margin-bottom: 1.5rem;
+}
+
+.about-vision p:last-child {
+  color: #e0e0e0;
+  line-height: 1.8;
+  font-size: 1.15rem;
+}
+
+/* =========================================
+   3. DIRECTORS SECTION
+   ========================================= */
+.about-directors {
+  padding: 6rem 0;
+  background: var(--light-grey);
+}
+
+.about-section-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 4rem auto;
+}
+
+.about-section-heading h2 {
+  color: var(--deep-navy);
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.about-section-heading p:last-child {
+  color: #666;
+  line-height: 1.7;
+  font-size: 1.1rem;
+}
+
+.about-directors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+/* Director Cards */
 .about-directors-grid > div {
   background: var(--white);
   padding: 30px;
   border-radius: 8px;
-  box-shadow: 0 4px 15px rgba(16, 43, 58, 0.05); /* Soft shadow */
-  border-top: 4px solid var(--clear-sky); /* Clear Sky accent line */
+  box-shadow: 0 4px 15px rgba(16, 43, 58, 0.05);
+  border-top: 4px solid var(--clear-sky);
   transition: transform 0.3s ease;
 }
 
 .about-directors-grid > div:hover {
-  transform: translateY(-5px); /* Little lift effect on hover */
+  transform: translateY(-5px);
 }
 
 .about-directors-grid h3 {
   color: var(--deep-navy);
   margin-bottom: 5px;
+  font-size: 1.3rem;
 }
-
-.about-directors-grid h4 {
-  color: var(--clear-sky);
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-bottom: 15px;
-  text-transform: uppercase;
-}
-
 
 .about-directors-grid p {
   font-size: 0.95rem;
@@ -31,9 +174,42 @@
   line-height: 1.6;
 }
 
-/* --- CREDENTIAL CARDS --- */
+/* =========================================
+   4. CREDENTIALS SECTION
+   ========================================= */
+.about-credentials {
+  padding: 6rem 0;
+  background: var(--white);
+}
+
+.about-credentials-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+  margin-bottom: 4rem;
+}
+
+.about-credentials-intro h2 {
+  color: var(--deep-navy);
+  font-size: 2.5rem;
+}
+
+.about-credentials-intro > p {
+  color: #555;
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+.about-credentials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+/* Credential Cards */
 .about-credentials-grid > div {
-  background: var(--light-grey); /* Slight contrast against white background */
+  background: var(--light-grey);
   padding: 25px;
   border-radius: 8px;
   border-left: 4px solid var(--deep-navy);
@@ -48,21 +224,38 @@
 .about-credentials-grid p {
   font-size: 0.95rem;
   color: #555;
-}
-/* Add to About.css */
-.about-btn {
-  margin-top: 1.5rem;
-  display: inline-block;
-  background: var(--clear-sky);
-  color: var(--deep-navy);
-  padding: 12px 24px;
-  border-radius: 4px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: background 0.2s;
+  line-height: 1.6;
 }
 
-.about-btn:hover {
-  background: var(--deep-navy);
-  color: var(--white);
+/* =========================================
+   RESPONSIVE (Mobile & Tablet)
+   ========================================= */
+@media (max-width: 900px) {
+  .about-intro-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .about-intro-image {
+    height: 350px;
+  }
+  
+  .about-directors-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-credentials-intro {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-intro, .about-directors, .about-credentials {
+    padding: 4rem 0;
+  }
+
+  .about-directors-grid, 
+  .about-credentials-grid {
+    grid-template-columns: 1fr;
+  }
 }

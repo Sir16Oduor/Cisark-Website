@@ -1,0 +1,179 @@
+.projects-page {
+  background-color: var(--white);
+}
+
+.projects-container {
+  width: clamp(90%, 95%, 1400px); 
+  max-width: 1400px; 
+  margin: 0 auto;
+}
+
+/* 1. Page Header */
+.projects-section {
+  padding: 6rem 0;
+}
+
+.projects-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 4rem auto;
+}
+
+.projects-eyebrow {
+  color: var(--clear-sky);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.projects-header h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--deep-navy);
+  margin-bottom: 1.5rem;
+}
+
+.projects-header p {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  color: #555;
+  line-height: 1.7;
+}
+
+/* 2. Projects Grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 2.5rem;
+}
+
+/* 3. Project Cards */
+.project-card {
+  background: var(--white);
+  border: 1px solid #eaeaea;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(16, 43, 58, 0.03);
+  transition: box-shadow 0.3s, transform 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  box-shadow: 0 10px 30px rgba(16, 43, 58, 0.1);
+  transform: translateY(-5px);
+}
+
+.project-card-image {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  background-color: var(--light-grey); 
+}
+
+.project-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.project-card:hover .project-card-image img {
+  transform: scale(1.05);
+}
+
+.project-card-content {
+  padding: 2rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  border-top: 4px solid var(--clear-sky);
+}
+
+/* Styling the client name */
+.project-client {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--clear-sky);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.project-card-content h3 {
+  color: var(--deep-navy);
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.project-card-content p {
+  color: #555;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+/* The metadata (Role, Value, Status) */
+.project-meta {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--deep-navy);
+}
+
+/* 4. Call to Action Banner */
+.projects-cta {
+  background-color: var(--deep-navy);
+  color: var(--white);
+  padding: 6rem 2rem;
+  text-align: center;
+  margin-top: 5rem;
+}
+
+.projects-cta h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 1rem;
+}
+
+.projects-cta p {
+  color: #e0e0e0;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  margin-bottom: 2.5rem;
+}
+
+.cta-btn {
+  display: inline-block;
+  background-color: var(--clear-sky);
+  color: var(--deep-navy);
+  padding: 1rem 2.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.cta-btn:hover {
+  background-color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* 5. Responsive */
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+  .projects-section {
+    padding: 4rem 0;
+  }
+}
