@@ -1,195 +1,70 @@
-/* GENERAL */
-.about-page {
-  width: 100%;
-  color: var(--text-dark);
-}
-
-.about-container {
-  width: 90%;
-  max-width: var(--max);
-  margin: 0 auto;
-}
-
-.about-eyebrow {
-  color: var(--deep-navy);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-}
-
-
-/* COMPANY INTRODUCTION */
-.about-intro {
-  padding: 80px 0;
-  background: var(--light-grey);
-}
-
-.about-intro-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 50px;
-}
-
-.about-intro-content h1 {
-  color: var(--deep-navy);
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  line-height: 1.2;
-  margin-bottom: 25px;
-}
-
-.about-intro-content h1 span {
-  color: var(--deep-navy);
-  border-bottom: 5px solid var(--clear-sky);
-}
-
-.about-intro-content p {
-  line-height: 1.8;
-  margin-bottom: 18px;
-}
-
-.about-intro-image {
-  height: 380px;
-  overflow: hidden;
+/* --- PERSON CARDS (DIRECTORS) --- */
+/* Update these class names to match whatever is inside your PersonCard.jsx component */
+.about-directors-grid > div {
+  background: var(--white);
+  padding: 30px;
   border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(16, 43, 58, 0.05); /* Soft shadow */
+  border-top: 4px solid var(--clear-sky); /* Clear Sky accent line */
+  transition: transform 0.3s ease;
 }
 
-.about-intro-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.about-directors-grid > div:hover {
+  transform: translateY(-5px); /* Little lift effect on hover */
+}
+
+.about-directors-grid h3 {
+  color: var(--deep-navy);
+  margin-bottom: 5px;
+}
+
+.about-directors-grid h4 {
+  color: var(--clear-sky);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  text-transform: uppercase;
 }
 
 
-/* VISION */
-.about-vision {
+.about-directors-grid p {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* --- CREDENTIAL CARDS --- */
+.about-credentials-grid > div {
+  background: var(--light-grey); /* Slight contrast against white background */
+  padding: 25px;
+  border-radius: 8px;
+  border-left: 4px solid var(--deep-navy);
+}
+
+.about-credentials-grid h3 {
+  color: var(--deep-navy);
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+
+.about-credentials-grid p {
+  font-size: 0.95rem;
+  color: #555;
+}
+/* Add to About.css */
+.about-btn {
+  margin-top: 1.5rem;
+  display: inline-block;
+  background: var(--clear-sky);
+  color: var(--deep-navy);
+  padding: 12px 24px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.about-btn:hover {
   background: var(--deep-navy);
   color: var(--white);
-  padding: 75px 0;
-  text-align: center;
-}
-
-.about-vision-content {
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.about-vision .about-eyebrow {
-  color: var(--clear-sky);
-}
-
-.about-vision h2 {
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
-  margin-bottom: 20px;
-}
-
-.about-vision p:last-child {
-  color: var(--white);
-  line-height: 1.8;
-  font-size: 1.05rem;
-}
-
-
-/* DIRECTORS */
-.about-directors {
-  padding: 80px 0;
-  background: var(--light-grey);
-}
-
-.about-section-heading {
-  text-align: center;
-  max-width: 700px;
-  margin: 0 auto 45px;
-}
-
-.about-section-heading h2 {
-  color: var(--deep-navy);
-  font-size: 2.2rem;
-  margin-bottom: 15px;
-}
-
-.about-section-heading p:last-child {
-  line-height: 1.7;
-}
-
-.about-directors-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-}
-
-
-/* CREDENTIALS */
-.about-credentials {
-  padding: 80px 0;
-  background: var(--white);
-}
-
-.about-credentials-intro {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 40px;
-  margin-bottom: 40px;
-}
-
-.about-credentials-intro h2 {
-  color: var(--deep-navy);
-  font-size: 2.2rem;
-}
-
-.about-credentials-intro > p {
-  line-height: 1.8;
-}
-
-.about-credentials-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-
-/* TABLET */
-@media (max-width: 900px) {
-  .about-intro-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about-intro-image {
-    height: 320px;
-  }
-
-  .about-directors-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-
-/* MOBILE */
-@media (max-width: 600px) {
-  .about-intro,
-  .about-directors,
-  .about-credentials {
-    padding: 55px 0;
-  }
-
-  .about-intro-grid {
-    gap: 30px;
-  }
-
-  .about-intro-image {
-    height: 250px;
-  }
-
-  .about-directors-grid,
-  .about-credentials-grid,
-  .about-credentials-intro {
-    grid-template-columns: 1fr;
-  }
-
-  .about-section-heading h2,
-  .about-credentials-intro h2 {
-    font-size: 1.8rem;
-  }
 }
