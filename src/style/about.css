@@ -1,5 +1,3 @@
-/* --- PERSON CARDS (DIRECTORS) --- */
-/* Update these class names to match whatever is inside your PersonCard.jsx component */
 .about-directors-grid > div {
   background: var(--white);
   padding: 30px;
