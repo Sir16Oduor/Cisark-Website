@@ -13,8 +13,10 @@
     "@fontsource/inter": "^5.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-helmet-async": "^3.2.0",
     "react-icons": "^5.7.0",
-    "react-router-dom": "^7.18.7"
+    "react-router-dom": "^7.18.7",
+    "resend": "^6.42.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

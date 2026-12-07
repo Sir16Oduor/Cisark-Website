@@ -1,18 +1,20 @@
-import { Routes, Route, Link } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
+import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
 import Contact from './pages/Contact.jsx';
 import Projects from './pages/Projects.jsx';
 import Services from './pages/Services.jsx';
-import Header from "./components/Header";
-import Footer from "./components/Footer";
-import FloatingContact from "./components/FloatingContact"; // <-- Import it
+import Header from './components/Header';
+import Footer from './components/Footer';
+import FloatingContact from './components/FloatingContact';
 
 export default function App() {
   return (
     <>
+      <ScrollToTop />
       <Header />
-      
+
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
@@ -22,9 +24,7 @@ export default function App() {
       </Routes>
 
       <Footer />
-      
-      {/* Floating Contact Widget */}
-      <FloatingContact /> {/* <-- Add it here */}
+      <FloatingContact />
     </>
   );
 }

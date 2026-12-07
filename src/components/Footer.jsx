@@ -42,11 +42,11 @@ export default function Footer() {
           
           {/* Social Icons in Footer */}
           <div className="footer-socials">
-            <a href="https://facebook.com" target="_blank" rel="noreferrer"><FaFacebookF /></a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer"><FaLinkedinIn /></a>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer"><FaInstagram /></a>
+            <a href="https://www.facebook.com/CisarkLtd" target="_blank" rel="noreferrer"><FaFacebookF /></a>
+            <a href="https://www.linkedin.com/company/cisark-ltd" target="_blank" rel="noreferrer"><FaLinkedinIn /></a>
+            <a href="https://www.instagram.com/CisarkLtd" target="_blank" rel="noreferrer"><FaInstagram /></a>
             <a href="https://wa.me/254738957072" target="_blank" rel="noreferrer"><FaWhatsapp /></a>
-            <a href="https://tiktok.com" target="_blank" rel="noreferrer"><FaTiktok /></a>
+            <a href="https://www.tiktok.com/@cisark_ltd?is_from_webapp=1&sender_device=pc" target="_blank" rel="noreferrer"><FaTiktok /></a>
           </div>
         </div>
 
