@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { services } from "../data/Services";
 import { clients } from "../data/clients";
@@ -32,6 +31,7 @@ export default function Home() {
                 key={s.id}
                 title={s.title}
                 description={s.description}
+                image={s.image}
               />
             ))}
           </div>
@@ -45,10 +45,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Trusted Partners */}
+      {/* Trusted Partners (Scrolling Marquee) */}
       <section className="home-section">
         <div className="container">
-
           <div className="section-header centered">
             <h2>Trusted By</h2>
             <p>
@@ -56,15 +55,24 @@ export default function Home() {
               that trust our expertise and commitment to quality.
             </p>
           </div>
+        </div>
 
-          <div className="logo-strip">
+        {/* The Marquee is outside the container so it stretches full width */}
+        <div className="logo-marquee">
+          <div className="logo-track">
+            {/* First set of logos */}
             {clients.map((c) => (
-              <div className="partner-logo" key={c.id}>
-                {c.name}
+              <div key={`original-${c.id}`} className="partner-logo">
+                {c.logo ? <img src={c.logo} alt={c.name} /> : <span>{c.name}</span>}
+              </div>
+            ))}
+            {/* Second set of logos (Duplicated for the seamless loop) */}
+            {clients.map((c) => (
+              <div key={`duplicate-${c.id}`} className="partner-logo">
+                {c.logo ? <img src={c.logo} alt={c.name} /> : <span>{c.name}</span>}
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
